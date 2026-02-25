@@ -1,0 +1,149 @@
+openapi: 3.0.0
+info:
+  title: API Escolar - Servicio de Alumnos
+  version: 1.0.0
+  description: API REST desarrollada para la gestión de alumnos, que permite realizar operaciones de consulta, registro, actualización y eliminación de información.
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /alumnos:
+    get:
+      summary: Obtener lista de alumnos
+      responses:
+        "200":
+          description: Lista de alumnos obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alumno"
+              example:
+                - id: 1
+                  nombre: Ana López
+                  matricula: A123
+                  correo: ana@correo.com
+
+    post:
+      summary: Crear un alumno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AlumnoCrear"
+            example:
+              nombre: Carlos Ruiz
+              matricula: C789
+              correo: carlos@correo.com
+      responses:
+        "201":
+          description: Alumno creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alumno"
+        "400":
+          description: Datos incompletos
+
+  /alumnos/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+
+    get:
+      summary: Obtener un alumno por ID
+      responses:
+        "200":
+          description: Alumno encontrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alumno"
+              example:
+                id: 1
+                nombre: Ana López
+                matricula: A123
+                correo: ana@correo.com
+        "404":
+          description: Alumno no encontrado
+
+    put:
+      summary: Actualizar un alumno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AlumnoActualizar"
+            example:
+              nombre: Ana María López
+              correo: ana.maria@correo.com
+      responses:
+        "200":
+          description: Alumno actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alumno"
+        "404":
+          description: Alumno no encontrado
+
+    delete:
+      summary: Eliminar un alumno
+      responses:
+        "200":
+          description: Alumno eliminado correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+              example:
+                mensaje: Alumno eliminado correctamente
+        "404":
+          description: Alumno no encontrado
+
+components:
+  schemas:
+    Alumno:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        matricula:
+          type: string
+        correo:
+          type: string
+      required: [id, nombre, matricula, correo]
+
+    AlumnoCrear:
+      type: object
+      properties:
+        nombre:
+          type: string
+        matricula:
+          type: string
+        correo:
+          type: string
+      required: [nombre, matricula, correo]
+
+    AlumnoActualizar:
+      type: object
+      properties:
+        nombre:
+          type: string
+        matricula:
+          type: string
+        correo:
+          type: string
